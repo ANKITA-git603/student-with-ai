@@ -1,0 +1,271 @@
+.focus-hub {
+  padding: var(--spacing-8) 0;
+  min-height: calc(100vh - 80px);
+  background: var(--bg-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Ambient Background for Focus Mode */
+.focus-hub::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle at center, rgba(124, 58, 237, 0.05) 0%, transparent 50%);
+  animation: pulse-slow 10s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.focus-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-6);
+}
+
+.focus-header {
+  margin-bottom: var(--spacing-8);
+  text-align: center;
+}
+
+.focus-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-2);
+  background: linear-gradient(to right, #fff, var(--text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.focus-subtitle {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: var(--spacing-6);
+  align-items: start;
+}
+
+/* Timer Section */
+.timer-panel {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  backdrop-filter: blur(20px);
+}
+
+.timer-tabs {
+  display: flex;
+  gap: var(--spacing-2);
+  background: rgba(0, 0, 0, 0.2);
+  padding: var(--spacing-1);
+  border-radius: var(--radius-full);
+  margin-bottom: var(--spacing-8);
+}
+
+.timer-tab {
+  padding: var(--spacing-2) var(--spacing-6);
+  border-radius: var(--radius-full);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.timer-tab.active {
+  background: var(--color-indigo);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.timer-display {
+  font-size: 8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  margin-bottom: var(--spacing-8);
+  color: #fff;
+  text-shadow: 0 0 40px rgba(124, 58, 237, 0.3);
+}
+
+.timer-controls {
+  display: flex;
+  gap: var(--spacing-4);
+}
+
+.control-btn {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+}
+
+.control-btn.play {
+  background: var(--color-indigo);
+  color: #fff;
+}
+
+.control-btn.play:hover {
+  background: var(--color-indigo-dark);
+  transform: scale(1.05);
+}
+
+.control-btn.reset {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+}
+
+.control-btn.reset:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* Side Panel (Music & Exams) */
+.side-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+.music-widget, .exam-widget {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-4);
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.music-player {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-4);
+}
+
+.music-info {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-4);
+}
+
+.album-art {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--color-indigo), var(--color-emerald));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.track-details h4 {
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.track-details p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.music-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--spacing-4);
+}
+
+.music-btn {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color var(--transition-fast);
+}
+
+.music-btn:hover {
+  color: var(--text-primary);
+}
+
+.exam-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.exam-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  border-left: 3px solid var(--color-indigo);
+}
+
+.exam-item.urgent {
+  border-left-color: var(--color-orange);
+}
+
+.exam-name {
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.exam-date {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.exam-countdown {
+  background: rgba(255, 255, 255, 0.1);
+  padding: var(--spacing-1) var(--spacing-2);
+  border-radius: var(--radius-sm);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.exam-item.urgent .exam-countdown {
+  background: rgba(249, 115, 22, 0.2);
+  color: var(--color-orange);
+}
+
+@keyframes pulse-slow {
+  0% { transform: scale(1); opacity: 0.5; }
+  100% { transform: scale(1.1); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+  .timer-display {
+    font-size: 5rem;
+  }
+}

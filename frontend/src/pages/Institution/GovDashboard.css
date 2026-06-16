@@ -1,0 +1,204 @@
+.gov-dashboard {
+  padding: var(--spacing-8) 0;
+  min-height: calc(100vh - 80px);
+}
+
+.gov-header {
+  margin-bottom: var(--spacing-8);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+.gov-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-2);
+}
+
+.gov-subtitle {
+  color: var(--text-secondary);
+}
+
+.region-selector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  background: var(--glass-bg);
+  border: 1px solid var(--border-medium);
+  padding: var(--spacing-2) var(--spacing-4);
+  border-radius: var(--radius-lg);
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+/* Macro Metrics */
+.macro-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-4);
+  margin-bottom: var(--spacing-8);
+}
+
+.macro-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-6);
+  position: relative;
+  overflow: hidden;
+}
+
+.macro-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; height: 3px;
+  background: var(--color-indigo);
+}
+
+.macro-card:nth-child(2)::before { background: var(--color-emerald); }
+.macro-card:nth-child(3)::before { background: var(--color-orange); }
+.macro-card:nth-child(4)::before { background: var(--color-purple); }
+
+.macro-label {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-2);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+}
+
+.macro-value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+/* Main Dashboard Grid */
+.gov-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--spacing-8);
+}
+
+.gov-panel {
+  background: var(--glass-bg);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-2xl);
+  padding: var(--spacing-6);
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-2);
+  margin-bottom: var(--spacing-6);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Chart Area */
+.chart-container {
+  height: 300px;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--spacing-4);
+  padding-top: var(--spacing-8);
+  border-bottom: 1px solid var(--border-medium);
+  border-left: 1px solid var(--border-medium);
+  position: relative;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(to top, rgba(79, 70, 229, 0.2), var(--color-indigo));
+  border-radius: 4px 4px 0 0;
+  position: relative;
+  transition: height 1s ease-out;
+}
+
+.chart-bar:hover {
+  filter: brightness(1.2);
+}
+
+.chart-label {
+  position: absolute;
+  bottom: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* AI Alerts */
+.alerts-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.alert-item {
+  padding: var(--spacing-4);
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--spacing-3);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.alert-warning {
+  background: rgba(249, 115, 22, 0.1);
+  border-left: 3px solid var(--color-orange);
+  color: #fff;
+}
+
+.alert-success {
+  background: rgba(16, 185, 129, 0.1);
+  border-left: 3px solid var(--color-emerald);
+  color: #fff;
+}
+
+.alert-info {
+  background: rgba(79, 70, 229, 0.1);
+  border-left: 3px solid var(--color-indigo);
+  color: #fff;
+}
+
+/* District List */
+.district-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.district-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-3);
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+}
+
+.district-name {
+  font-weight: 500;
+}
+
+.district-score {
+  font-weight: 700;
+  color: var(--color-emerald);
+}
+
+@media (max-width: 1024px) {
+  .macro-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gov-grid {
+    grid-template-columns: 1fr;
+  }
+}
